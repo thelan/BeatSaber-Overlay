@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="This is an overlay that can be used with a plugin (mod) for BeatSaber.
+            It takes the data produced by the plugin(s) in order to display them, so you can display them on a record or a stream" />
+
+        <meta property="og:site_name" content="Beat Saber Overlay | By Hyldra Zolxy | For BSPlus, HTTPStatus, HTTPSiraStatus and DataPuller plugins !" />
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content="Beat Saber Overlay | By Hyldra Zolxy | For BSPlus, HTTPStatus, HTTPSiraStatus and DataPuller plugins !" />
+        <meta property="og:description" content="This is an overlay that can be used with an plugin (mod) for BeatSaber.
+            It takes the data produced by the plugin(s) in order to display them, so that you can display them through a record or a stream" />
+        <meta property="og:url" content="https://bs.servme.fr/" />
+        <meta name="twitter:card" content="summary_large_image" />
+
+        <title>Beat Saber Overlay | By Hyldra Zolxy | For BSPlus, HTTPStatus, HTTPSiraStatus and DataPuller plugins !</title>
+        <link rel="icon" href="./pictures/favicon.png" type="image/png" />
+
+        <link rel="stylesheet" href="./ionicons.min.css" type="text/css" />
+        <link rel="stylesheet" href="./style.global.css" type="text/css" />
+
+        <script type="text/javascript" src="./js/libs/jquery-3.6.0.min.js"></script>
+        <script type="module" src="./js/init.js"></script>
+    </head>
+    <body>
+        <main>
+
+            <section id="overlay">
+                <div id="playerCard" class="hidden"></div>
+                <div id="songCard" class="hidden"></div>
+            </section>
+
+            <section id="setupPanel" class="hidden">
+                <div id="setup"></div> <!-- filled with TypeScript elements -->
+
+                <div id="setupCredits">
+                    Originally created by <a href="https://github.com/HyldraZolxy" target="_blank" rel="noopener">HyldraZolxy</a>,
+                    fork by <a href="https://github.com/XelNagah" target="_blank" rel="noopener">XelNagah</a>
+                </div>
+
+                <div id="setupMenu">
+                    <button type="button" class="closeButton ion-android-close" title="Close"></button>
+
+                    <nav>
+                        <ul>
+                            <li class="generalSettings">
+                                <div class="icon ion-android-settings"></div>
+                                <p class="description">General Settings</p>
+                            </li>
+                            <li class="playerSettings">
+                                <div class="icon ion-android-person"></div>
+                                <p class="description">Player Card Settings</p>
+                            </li>
+                            <li class="songSettings">
+                                <div class="icon ion-music-note"></div>
+                                <p class="description">Song Card Settings</p>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <div id="setupURL">
+                        <div class="media ion-link">
+                            <p id="Urldescription" data-clipboardtext="https://bs.servme.fr/">
+                                Click to copy the link !
+                            </p>
+                        </div>
+                    </div>
+
+                    <div id="BSOVersion">Overlay v2.1.1a</div>
+                </div>
+            </section>
+
+            <button type="button" id="setupButton" class="ion-android-settings" title="Open settings"></button>
+        </main>
+    </body>
+</html>

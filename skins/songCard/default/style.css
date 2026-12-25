@@ -1,0 +1,513 @@
+/* ===================
+   = SONG TAGS start =
+   =================== */
+#songCard {
+    --pp-group-width: 202px;
+    --pp-stars-width: 44px;
+    --pp-value-width: 66px;
+    --pp-delta-width: 64px;
+
+    width: 650px;
+    height: 140px;
+    margin: 3% 3%;
+
+    position: absolute;
+
+    display: flex;
+    justify-content: space-between;
+
+    overflow: hidden;
+
+    font-family: "walkway", Arial, serif;
+    color: white;
+}
+
+#songCard.top-left, #songCard.bottom-left {
+    flex-direction: row;
+}
+
+#songCard.top-right, #songCard.bottom-right {
+    flex-direction: row-reverse;
+}
+
+/* ==========================
+   = SONG TAGS/ Cover start =
+   ========================== */
+#cover {
+    width: 140px;
+    height: 140px;
+
+    border-radius: 5px;
+    overflow: hidden;
+
+    background-image: url("../../../pictures/default/defaultSong.jpg");
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    z-index: 1;
+}
+
+#ranked {
+    width: 100%;
+    height: 19px;
+    margin: 50% -14%;
+
+    background-color: rgba(130, 27, 214, 0.959);
+
+    box-shadow: 0 -3px 3px rgba(130, 27, 214, 0.959), 0 3px 3px rgba(130, 27, 214, 0.959);
+
+    text-align: center;
+}
+
+#songCard.top-left #ranked, #songCard.bottom-left #ranked {
+    transform: rotate(45deg);
+    transform-origin: right;
+    float: right;
+}
+
+#songCard.top-right #ranked, #songCard.bottom-right #ranked {
+    transform: rotate(-45deg);
+    transform-origin: left;
+    float: left;
+}
+/* ========================
+   = SONG TAGS/ Cover end =
+   ======================== */
+
+/* =========================
+   = SONG TAGS/ Info start =
+   ========================= */
+#songData {
+    width: 500px;
+    height: 140px;
+    position: relative;
+    box-sizing: border-box;
+    padding-top: 24px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+
+    font-size: 25px;
+}
+
+#songData p {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+#songCardPlayerName {
+    position: absolute;
+    top: 3px;
+    z-index: 2;
+    width: calc(var(--pp-group-width) - 4px);
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    color: rgba(255, 255, 255, 0.96);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    pointer-events: none;
+}
+
+#songCard.top-left #songCardPlayerName,
+#songCard.bottom-left #songCardPlayerName {
+    right: 0;
+    text-align: right;
+}
+
+#songCard.top-right #songCardPlayerName,
+#songCard.bottom-right #songCardPlayerName {
+    left: 0;
+    text-align: left;
+}
+
+#songNameSubName {
+    box-sizing: border-box;
+    display: flex;
+    line-height: 30px;
+    min-width: 0;
+}
+
+#songCard.top-left #songNameSubName,
+#songCard.bottom-left #songNameSubName {
+    flex-direction: row;
+    padding-right: 0;
+}
+
+#songCard.top-right #songNameSubName,
+#songCard.bottom-right #songNameSubName {
+    flex-direction: row-reverse;
+    padding-left: 0;
+}
+
+#title {
+    font-size: 30px;
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+#songCard.top-left #title, #songCard.bottom-left #title {
+    margin-right: 10px;
+}
+
+#songCard.top-right #title, #songCard.bottom-right #title {
+    margin-left: 10px;
+}
+
+#subTitle {
+    font-size: 23px;
+    flex: 0 1000 auto;
+    min-width: 0;
+}
+
+#subTitle:empty { display: none; }
+
+#songCard.top-left #songNameSubName:has(#subTitle:empty) #title,
+#songCard.bottom-left #songNameSubName:has(#subTitle:empty) #title {
+    margin-right: 0;
+}
+
+#songCard.top-right #songNameSubName:has(#subTitle:empty) #title,
+#songCard.bottom-right #songNameSubName:has(#subTitle:empty) #title {
+    margin-left: 0;
+}
+
+#songAuthorMapper {
+    box-sizing: border-box;
+    display: flex;
+
+    font-size: 20px;
+    line-height: 20px;
+}
+
+#songCard.top-left #songAuthorMapper, #songCard.bottom-left #songAuthorMapper {
+    flex-direction: row;
+    padding-right: calc(var(--pp-group-width) + 10px);
+}
+
+#songCard.top-right #songAuthorMapper, #songCard.bottom-right #songAuthorMapper {
+    flex-direction: row-reverse;
+    padding-left: calc(var(--pp-group-width) + 10px);
+}
+
+#songCard.top-left #mapper, #songCard.bottom-left #mapper {
+    margin-right: 10px;
+}
+
+#songCard.top-right #mapper, #songCard.bottom-right #mapper {
+    margin-left: 10px;
+}
+
+#mapper::before {
+    content: "[";
+}
+
+#mapper::after {
+    content: "]";
+}
+
+#songDataInfo {
+    margin-top: 10px;
+    margin-bottom: -10px;
+    box-sizing: border-box;
+
+    display: flex;
+
+    line-height: 25px;
+}
+
+#songCard.top-left #songDataInfo, #songCard.bottom-left #songDataInfo {
+    flex-direction: row;
+    padding-right: calc(var(--pp-group-width) + 10px);
+}
+
+#songCard.top-right #songDataInfo, #songCard.bottom-right #songDataInfo {
+    flex-direction: row-reverse;
+    padding-left: calc(var(--pp-group-width) + 10px);
+}
+
+#difficulty {
+    padding: 0 10px 0 10px;
+
+    font-size: 16px;
+
+    border-radius: 2px;
+}
+
+#songCard.top-left #difficulty, #songCard.bottom-left #difficulty {
+    margin-right: 20px;
+}
+
+#songCard.top-right #difficulty, #songCard.bottom-right #difficulty {
+    margin-left: 20px;
+}
+
+#bsrKey {
+    font-size: 16px;
+    font-weight: bolder;
+}
+
+#bsrKey::before {
+    content: "!bsr ";
+}
+
+#songDataInfoBar {
+    margin-top: 5px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+}
+
+#songCard.top-left #songDataInfoBar, #songCard.bottom-left #songDataInfoBar {
+    flex-direction: row;
+}
+
+#songCard.top-right #songDataInfoBar, #songCard.bottom-right #songDataInfoBar {
+    flex-direction: row-reverse;
+}
+
+#songBarLength {
+    width: 81%;
+    height: 5px;
+    bottom: 0;
+
+    border: 1px solid rgba(221, 221, 221, 0.459);
+    border-radius: 1px;
+
+    background-color: rgba(221, 221, 221, 0.459);
+
+    overflow: hidden;
+}
+
+#timeToPercentage {
+    background-color: rgba(221, 221, 221, 0.61);
+
+    width: 0;
+    height: 100%;
+
+    display: block;
+}
+
+#accuracy {
+    width: 19%;
+    height: 24px;
+
+    font-size: 26px;
+    text-align: right;
+}
+
+#songCard.top-left #accuracy, #songCard.bottom-left #accuracy {
+    text-align: right;
+}
+
+#songCard.top-right #accuracy, #songCard.bottom-right #accuracy {
+    text-align: left;
+}
+
+#accuracy::after {
+    content: "%";
+}
+
+.ppGroup {
+    position: absolute;
+    top: 67px;
+    display: grid;
+    gap: 4px;
+    width: var(--pp-group-width);
+    padding: 0;
+    font-size: 14px;
+    line-height: 15px;
+    color: rgba(255, 255, 255, 0.96);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+#songCard.top-left .ppGroup,
+#songCard.bottom-left .ppGroup {
+    right: 0;
+}
+
+#songCard.top-right .ppGroup,
+#songCard.bottom-right .ppGroup {
+    left: 0;
+}
+
+.ppRow {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 5px;
+    width: 100%;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.ppRow:has(.ppValue:empty) {
+    display: none;
+}
+
+.ppGroup:not(:has(.ppValue:not(:empty))) {
+    display: none;
+}
+
+.ppSystem {
+    order: 3;
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    display: inline-block;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    opacity: 0.95;
+    font-size: 0;
+    line-height: 0;
+}
+
+.ppSystemSS {
+    background-image: url("../../../pictures/default/scoresaber-icon.png");
+}
+
+.ppSystemBL {
+    background-image: url("../../../pictures/default/beatleader-icon.png");
+}
+
+.ppValue,
+.ppDelta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 0;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+.ppValue {
+    order: 1;
+    flex: 0 0 var(--pp-value-width);
+    width: var(--pp-value-width);
+    justify-content: flex-end;
+    padding: 0;
+    background: none;
+    color: rgba(255, 255, 255, 0.96);
+    overflow: hidden;
+}
+
+.ppDelta {
+    order: 2;
+    flex: 0 0 var(--pp-delta-width);
+    width: var(--pp-delta-width);
+    padding: 0 2px 0 0;
+    background: none;
+    font-weight: 800;
+    justify-content: flex-start;
+    overflow: hidden;
+}
+
+.ppDelta::before {
+    content: "\0394";
+    margin-right: 2px;
+    font-size: 13px;
+    font-weight: 900;
+    opacity: 0.7;
+}
+
+.ppDelta.positive {
+    color: #9df2a9;
+}
+
+.ppDelta.first {
+    color: #b8d9ff;
+}
+
+.ppDelta.first::before {
+    display: none;
+}
+
+.ppDelta.negative {
+    color: #ff9e9e;
+}
+
+.ppDelta.neutral {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.starsValue {
+    order: 0;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 var(--pp-stars-width);
+    width: var(--pp-stars-width);
+    justify-content: flex-end;
+    padding-right: 0;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0;
+    white-space: nowrap;
+    color: rgba(255, 215, 0, 0.90);
+    overflow: hidden;
+}
+
+.ppValue:empty,
+.ppDelta:empty,
+.starsValue:empty {
+    display: none;
+}
+
+#songCard.stop .ppGroup {
+    display: none;
+}
+/* =======================
+   = SONG TAGS/ Info end =
+   ======================= */
+
+/* =============================
+   = ANIMATION AND STATE Start =
+   ============================= */
+/* Song Card Variables */
+#songCard {
+    --show: 500ms;
+    --hide: 500ms;
+}
+
+#songCard.top-right, #songCard.bottom-right {
+    --transitionSide: 500px;
+}
+
+#songCard.top-left, #songCard.bottom-left {
+    --transitionSide: -500px;
+}
+
+/* Cover */
+#songCard #cover  {
+    transition:
+            opacity var(--show);
+}
+
+#songCard.hidden #cover  {
+    transition-delay: 500ms !important;
+    opacity: 0;
+    transition:
+            opacity var(--hide);
+}
+
+/* song Data */
+#songCard #songData {
+    transform: translate(0, 0);
+    transition:
+            opacity var(--show),
+            transform var(--show);
+}
+
+#songCard.hidden #songData {
+    transform: translate(var(--transitionSide), 0);
+    opacity: 0;
+    transition:
+            opacity var(--show),
+            transform var(--show);
+}
